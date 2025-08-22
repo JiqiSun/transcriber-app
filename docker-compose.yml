@@ -1,0 +1,21 @@
+services:
+  transcriber:
+    image: transcriber:latest
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      WHISPER_MODEL_PRIMARY: /models/faster-whisper-large-v3
+      WHISPER_MODEL_FALLBACK: /models/faster-whisper-small
+      DEVICE: "cpu"            # set to "cuda" on a GPU host
+      COMPUTE_TYPE_GPU: "float16"
+      COMPUTE_TYPE_CPU: "int8"
+    volumes:
+      - ./models/faster-whisper-large-v3:/models/faster-whisper-large-v3
+      - ./models/faster-whisper-small:/models/faster-whisper-small
+    # Uncomment the next two lines on GPU hosts (Compose v3.8+)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - capabilities: ["gpu"]
